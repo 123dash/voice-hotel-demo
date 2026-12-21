@@ -1,0 +1,21 @@
+{
+  "name": "voice-booking-demo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w server && npm run build -w web",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "smoke": "npm run smoke -w server",
+    "e2e": "npm run e2e -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
